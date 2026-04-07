@@ -1,17 +1,16 @@
--- ============================================================
+-- 
 -- PROJECT: Customer Sales Analysis
 -- DATASET: Superstore Sales Dataset
 -- TOOL: MySQL Workbench
--- AUTHOR: [Your Name]
--- DATE: 2026
+-- AUTHOR: Ssamarth Satpute
 -- DESCRIPTION: Exploratory sales analysis to uncover revenue,
 --              profit, customer, and product insights.
--- ============================================================
+-- 
 
 USE Sales_data;
 
 -- ============================================================
--- QUERY 1: Which Category generates the most Revenue?
+--  Which Category generates the most Revenue?
 -- ============================================================
 
 SELECT 
@@ -30,7 +29,7 @@ ORDER BY Total_Revenue DESC;
 --          but a business optimizing profitability should focus on Office Supplies.
 
 -- ============================================================
--- QUERY 2: Who are the Top 10 Customers by Total Spending?
+--  Who are the Top 10 Customers by Total Spending?
 -- ============================================================
 
 SELECT 
@@ -51,7 +50,7 @@ LIMIT 10;
 --          This is a classic Revenue vs Profitability trap.
 
 -- ============================================================
--- QUERY 2.1: Deep Dive — Sean Miller vs Tamara Chand
+--  Deep Dive — Sean Miller vs Tamara Chand
 -- ============================================================
 
 SELECT 
@@ -69,7 +68,7 @@ ORDER BY Customer_Name, Total_Sales DESC;
 --          which erodes all profit margins making him a loss-making customer.
 
 -- ============================================================
--- QUERY 3: Which Month had the Highest Sales in 2017?
+--  Which Month had the Highest Sales in 2017?
 -- ============================================================
 
 SELECT 
@@ -89,7 +88,7 @@ ORDER BY Total_Sales DESC;
 --          This seasonal trend can help the business plan inventory and marketing.
 
 -- ============================================================
--- QUERY 4: Average Order Value per City
+--  Average Order Value per City
 -- ============================================================
 
 SELECT  
@@ -106,11 +105,11 @@ ORDER BY Avg_Order_Value DESC;
 --          should be prioritized for premium product marketing.
 
 -- ============================================================
--- QUERY 5: Which Products are Never Ordered?
+--  Which Products are Never Ordered?
 -- (Using LEFT JOIN technique)
 -- ============================================================
 
--- Step 1: Create a separate products reference table
+-- Creating a separate products reference table
 CREATE TABLE products AS
 SELECT DISTINCT 
     Product_ID,
@@ -119,7 +118,7 @@ SELECT DISTINCT
     Sub_Category
 FROM superstore;
 
--- Step 2: Create an order details table
+-- Create an order details table
 CREATE TABLE order_details AS
 SELECT DISTINCT
     Product_ID,
@@ -129,7 +128,7 @@ SELECT DISTINCT
     Profit
 FROM superstore;
 
--- Step 3: Find products that were never ordered
+--  Find products that were never ordered
 --         LEFT JOIN keeps all products, NULL on right side = never ordered
 SELECT 
     p.Product_ID,
